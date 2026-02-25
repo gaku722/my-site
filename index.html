@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LINC | Creative Digital Agency</title>
+    <meta name="description" content="LINCは、最新のテクノロジーと卓越したデザインで、ビジネスのデジタル体験を革新するクリエイティブエージェンシーです。">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="glass">
+        <nav class="container">
+            <a href="#" class="logo" id="logo-top">LINC<span>.</span></a>
+            <ul class="nav-links">
+
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contact" class="btn btn-primary">Connect</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="reveal">Experience the <span class="gradient-text">Future</span> of Digital Presence</h1>
+                    <p class="reveal">最新のテクノロジーと洗練されたデザインで、あなたのビジネスを次のステージへ導きます。</p>
+                    <div class="hero-btns reveal">
+                        <a href="#portfolio" class="btn btn-primary">実績を見る</a>
+                        <a href="#services" class="btn glass">サービス</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-bg-shapes">
+                <div class="shape s1"></div>
+                <div class="shape s2"></div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Services</h2>
+                    <p>包括的なデジタルソリューションを提供します</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card glass reveal">
+                        <div class="icon">01</div>
+                        <h3>Web Development</h3>
+                        <p>パフォーマンスと体験を追求した、次世代のウェブサイト構築。</p>
+                    </div>
+                    <div class="service-card glass reveal">
+                        <div class="icon">02</div>
+                        <h3>UI/UX Design</h3>
+                        <p>ユーザーの心に響く、直感的で美しいインターフェース制作。</p>
+                    </div>
+                    <div class="service-card glass reveal">
+                        <div class="icon">03</div>
+                        <h3>Brand Identity</h3>
+                        <p>一貫したストーリーで企業の価値を最大化するブランディング。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Placeholder (To be updated with real items) -->
+        <section id="portfolio">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Portfolio</h2>
+                    <p>厳選された制作実績</p>
+                </div>
+                <div class="portfolio-grid">
+                    <div class="portfolio-item glass reveal">
+                        <img src="saas_portfolio.png" alt="NextGen SaaS Dashboard" class="portfolio-img">
+                        <div class="portfolio-info">
+                            <h3>NextGen SaaS</h3>
+                            <p>Product Design / Web Dev</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item glass reveal">
+                        <img src="luxury_portfolio.png" alt="Luxe Brand E-commerce" class="portfolio-img">
+                        <div class="portfolio-info">
+                            <h3>Luxe Brand</h3>
+                            <p>E-commerce / UI/UX</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <div class="contact-card glass">
+                    <h2>Ready to Create?</h2>
+                    <p>プロジェクトの相談や見積もりなど、お気軽にお問い合わせください。</p>
+                    <form id="contact-form">
+                        <input type="text" placeholder="Name" required>
+                        <input type="email" placeholder="Email" required>
+                        <textarea placeholder="Message" rows="5"></textarea>
+                        <button type="submit" class="btn btn-primary">メッセージを送る</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass">
+        <div class="container">
+            <p>&copy; 2026 LINC Agency. All Rights Reserved. Built for Lancers Excellence.</p>
+        </div>
+    </footer>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Scroll to top on refresh
+        window.onbeforeunload = function () {
+            window.scrollTo(0, 0);
+        };
+
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+
+        window.scrollTo(0, 0);
+    </script>
+</body>
+
+
+</html>
